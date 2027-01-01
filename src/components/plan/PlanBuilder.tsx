@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -31,12 +31,13 @@ const stepTitles = [
   "Business type",
   "Website type",
   "Build level",
-  "Extra features",
   "Your details",
 ];
 
 export function PlanBuilder() {
   const [step, setStep] = useState(0);
+  const plannerTopRef = useRef<HTMLDivElement | null>(null);
+  const summaryRef = useRef<HTMLElement | null>(null);
   const [businessId, setBusinessId] = useState<string>("");
   const [customBusiness, setCustomBusiness] = useState("");
   const [websiteTypeId, setWebsiteTypeId] = useState<string>("");
@@ -88,10 +89,21 @@ export function PlanBuilder() {
       ? customBusiness.trim()
       : selectedBusiness?.name;
 
-  const toggleFeature = (id: string) => {
-    setFeatureIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+  const goToStep = (nextStep: number) => {
+    setStep(nextStep);
+    window.requestAnimationFrame(() => {
+      plannerTopRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  };
+
+  const scrollToSummary = () => {
+    summaryRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   };
 
   const resetAll = () => {
@@ -154,7 +166,10 @@ export function PlanBuilder() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-16">
+    <div
+      ref={plannerTopRef}
+      className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-16 scroll-mt-16"
+    >
       {/* Step indicator */}
       <div className="mb-5 sm:mb-8 flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1.5 sm:pb-2">
         {stepTitles.map((title, idx) => {
@@ -163,13 +178,12 @@ export function PlanBuilder() {
             (idx === 0 && Boolean(businessLabel)) ||
             (idx === 1 && Boolean(selectedWebsiteType)) ||
             (idx === 2 && Boolean(selectedBuildLevel)) ||
-            (idx === 3 && selectedFeatures.length > 0) ||
-            (idx === 4 && Boolean(senderName.trim() || notes.trim()));
+            (idx === 3 && Boolean(senderName.trim() || notes.trim()));
           return (
             <button
               key={title}
               type="button"
-              onClick={() => setStep(idx)}
+              onClick={() => goToStep(idx)}
               className={cn(
                 "inline-flex shrink-0 items-center gap-1.5 sm:gap-2 rounded-full border px-2.5 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric",
                 active
@@ -217,7 +231,7 @@ export function PlanBuilder() {
                 {step === 0 && (
                   <div>
                     <span className="text-[10.5px] sm:text-xs font-bold uppercase tracking-wider text-electric">
-                      Step 1 of 5
+                      Step 1 of 4
                     </span>
                     <h2 className="mt-1 sm:mt-2 font-display text-lg sm:text-3xl font-bold text-ink leading-tight">
                       What kind of business is this for?
@@ -227,7 +241,7 @@ export function PlanBuilder() {
                       on request&rdquo; and type it in.
                     </p>
 
-                    <div className="mt-4 sm:mt-6 grid grid-cols-2 gap-2 sm:gap-3 sm:grid-cols-3">
+                    <div className="mt-4 sm:mt-6 grid grid-cols-3 gap-1.5 sm:gap-3">
                       {businessesServed.map((biz) => {
                         const selected = businessId === biz.id;
                         return (
@@ -237,18 +251,18 @@ export function PlanBuilder() {
                             onClick={() => setBusinessId(biz.id)}
                             aria-pressed={selected}
                             className={cn(
-                              "flex flex-col items-start rounded-xl sm:rounded-2xl border p-2.5 sm:p-4 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric",
+                              "flex flex-col items-start justify-center rounded-xl sm:rounded-2xl border p-2 sm:p-4 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric",
                               selected
                                 ? "border-ink bg-ink text-cream"
                                 : "border-ink/10 bg-cream/55 text-ink hover:border-electric/50 hover:bg-cream"
                             )}
                           >
-                            <span className="font-display text-xs sm:text-sm font-bold leading-tight">
+                            <span className="font-display text-[11px] sm:text-sm font-bold leading-tight">
                               {biz.name}
                             </span>
                             <span
                               className={cn(
-                                "mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs leading-snug",
+                                "hidden sm:block mt-1 text-xs leading-snug",
                                 selected ? "text-lime" : "text-muted"
                               )}
                             >
@@ -283,18 +297,18 @@ export function PlanBuilder() {
                 {/* Step 2: Website type */}
                 {step === 1 && (
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-electric">
-                      Step 2 of 5
+                    <span className="text-[10.5px] sm:text-xs font-bold uppercase tracking-wider text-electric">
+                      Step 2 of 4
                     </span>
-                    <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-ink">
+                    <h2 className="mt-1 sm:mt-2 font-display text-lg sm:text-3xl font-bold text-ink leading-tight">
                       What type of website do you want?
                     </h2>
-                    <p className="mt-2 text-sm text-muted">
+                    <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-muted">
                       Pick the main goal of the site. We can adjust pages and
                       combine ideas later.
                     </p>
 
-                    <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="mt-4 sm:mt-6 grid grid-cols-2 gap-2 sm:gap-3">
                       {websiteTypes.map((type) => {
                         const selected = websiteTypeId === type.id;
                         return (
@@ -304,7 +318,7 @@ export function PlanBuilder() {
                             onClick={() => setWebsiteTypeId(type.id)}
                             aria-pressed={selected}
                             className={cn(
-                              "flex items-start gap-3.5 rounded-2xl border p-4 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric",
+                              "flex items-center sm:items-start gap-2 sm:gap-3.5 rounded-xl sm:rounded-2xl border p-2.5 sm:p-4 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric",
                               selected
                                 ? "border-electric bg-electric text-white"
                                 : "border-ink/10 bg-cream/50 text-ink hover:border-electric/50 hover:bg-cream"
@@ -312,7 +326,7 @@ export function PlanBuilder() {
                           >
                             <span
                               className={cn(
-                                "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
+                                "flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg sm:rounded-xl",
                                 selected
                                   ? "bg-lime text-ink"
                                   : "bg-white text-electric"
@@ -320,16 +334,16 @@ export function PlanBuilder() {
                             >
                               <DynamicIcon
                                 name={type.iconName}
-                                className="h-5 w-5"
+                                className="h-4 w-4 sm:h-5 sm:w-5"
                               />
                             </span>
                             <div className="min-w-0">
-                              <p className="font-display text-sm font-bold">
+                              <p className="font-display text-xs sm:text-sm font-bold leading-tight">
                                 {type.name}
                               </p>
                               <p
                                 className={cn(
-                                  "mt-0.5 text-xs leading-relaxed",
+                                  "hidden sm:block mt-0.5 text-xs leading-relaxed",
                                   selected ? "text-white/90" : "text-muted"
                                 )}
                               >
@@ -346,18 +360,18 @@ export function PlanBuilder() {
                 {/* Step 3: Build level */}
                 {step === 2 && (
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-electric">
-                      Step 3 of 5
+                    <span className="text-[10.5px] sm:text-xs font-bold uppercase tracking-wider text-electric">
+                      Step 3 of 4
                     </span>
-                    <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-ink">
+                    <h2 className="mt-1 sm:mt-2 font-display text-lg sm:text-3xl font-bold text-ink leading-tight">
                       Which build level fits best?
                     </h2>
-                    <p className="mt-2 text-sm text-muted">
+                    <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-muted">
                       Not sure? Pick your closest guess or skip ahead — we will
                       recommend the simplest fit with your free quote.
                     </p>
 
-                    <div className="mt-6 space-y-3">
+                    <div className="mt-4 sm:mt-6 grid grid-cols-2 gap-2 sm:grid-cols-1 sm:gap-3">
                       {buildLevels.map((level) => {
                         const selected = buildLevelId === level.id;
                         return (
@@ -367,17 +381,17 @@ export function PlanBuilder() {
                             onClick={() => setBuildLevelId(level.id)}
                             aria-pressed={selected}
                             className={cn(
-                              "flex w-full flex-col gap-2 rounded-2xl border p-5 text-left transition-all cursor-pointer sm:flex-row sm:items-center sm:justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric",
+                              "flex w-full flex-col gap-2 rounded-xl sm:rounded-2xl border p-3 sm:p-5 text-left transition-all cursor-pointer sm:flex-row sm:items-center sm:justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric",
                               selected
                                 ? "border-ink bg-ink text-cream"
                                 : "border-ink/10 bg-cream/50 text-ink hover:border-ink/35 hover:bg-cream"
                             )}
                           >
                             <div>
-                              <div className="flex items-center gap-2.5">
+                              <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5">
                                 <span
                                   className={cn(
-                                    "rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider",
+                                    "inline-flex w-fit rounded-full px-2 py-0.5 sm:px-2.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider",
                                     selected
                                       ? "bg-lime text-ink"
                                       : "bg-white text-electric"
@@ -385,13 +399,13 @@ export function PlanBuilder() {
                                 >
                                   Level {level.step}
                                 </span>
-                                <span className="font-display text-base font-bold">
+                                <span className="font-display text-xs sm:text-base font-bold leading-tight">
                                   {level.name}
                                 </span>
                               </div>
                               <p
                                 className={cn(
-                                  "mt-1.5 text-sm",
+                                  "mt-1 sm:mt-1.5 text-[11px] sm:text-sm leading-snug",
                                   selected ? "text-ink-muted" : "text-muted"
                                 )}
                               >
@@ -400,7 +414,7 @@ export function PlanBuilder() {
                             </div>
                             <span
                               className={cn(
-                                "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border",
+                                "hidden sm:inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border",
                                 selected
                                   ? "border-lime bg-lime text-ink"
                                   : "border-ink/20 bg-white text-transparent"
@@ -416,86 +430,11 @@ export function PlanBuilder() {
                   </div>
                 )}
 
-                {/* Step 4: Extra features */}
+                {/* Step 4: Name & message */}
                 {step === 3 && (
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-electric">
-                      Step 4 of 5
-                    </span>
-                    <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-ink">
-                      Pick any extra features you want
-                    </h2>
-                    <p className="mt-2 text-sm text-muted">
-                      Select as many or as few as you like — or none at all.
-                    </p>
-
-                    <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      {extraFeatures.map((feature) => {
-                        const selected = featureIds.includes(feature.id);
-                        return (
-                          <button
-                            key={feature.id}
-                            type="button"
-                            onClick={() => toggleFeature(feature.id)}
-                            aria-pressed={selected}
-                            className={cn(
-                              "flex items-start justify-between gap-3 rounded-2xl border p-4 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric",
-                              selected
-                                ? "border-ink bg-lime text-ink"
-                                : "border-ink/10 bg-cream/50 text-ink hover:border-ink/30 hover:bg-cream"
-                            )}
-                          >
-                            <div className="flex items-start gap-3">
-                              <span
-                                className={cn(
-                                  "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
-                                  selected
-                                    ? "bg-ink text-lime"
-                                    : "bg-white text-electric"
-                                )}
-                              >
-                                <DynamicIcon
-                                  name={feature.iconName}
-                                  className="h-4 w-4"
-                                />
-                              </span>
-                              <div>
-                                <p className="font-display text-sm font-bold">
-                                  {feature.name}
-                                </p>
-                                <p
-                                  className={cn(
-                                    "mt-0.5 text-xs",
-                                    selected ? "text-ink/80" : "text-muted"
-                                  )}
-                                >
-                                  {feature.description}
-                                </p>
-                              </div>
-                            </div>
-                            <span
-                              className={cn(
-                                "mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-                                selected
-                                  ? "border-ink bg-ink text-lime"
-                                  : "border-ink/25 bg-white text-transparent"
-                              )}
-                              aria-hidden="true"
-                            >
-                              <Check className="h-3 w-3" />
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* Step 5: Name & message */}
-                {step === 4 && (
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-electric">
-                      Step 5 of 5
+                    <span className="text-[10.5px] sm:text-xs font-bold uppercase tracking-wider text-electric">
+                      Step 4 of 4
                     </span>
                     <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-ink">
                       Add your name and a quick note
@@ -581,7 +520,7 @@ export function PlanBuilder() {
             <div className="mt-5 sm:mt-8 flex items-center justify-between gap-2 sm:gap-3 border-t border-cream-line pt-4 sm:pt-6">
               <button
                 type="button"
-                onClick={() => setStep((s) => Math.max(0, s - 1))}
+                onClick={() => goToStep(Math.max(0, step - 1))}
                 disabled={step === 0}
                 className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-ink/15 bg-white px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-ink transition-colors hover:bg-cream disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
@@ -593,7 +532,7 @@ export function PlanBuilder() {
                 <button
                   type="button"
                   onClick={() =>
-                    setStep((s) => Math.min(stepTitles.length - 1, s + 1))
+                    goToStep(Math.min(stepTitles.length - 1, step + 1))
                   }
                   className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-electric px-4 py-2 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-electric-dark cursor-pointer"
                 >
@@ -601,10 +540,14 @@ export function PlanBuilder() {
                   <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 </button>
               ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-bold text-ink">
+                <button
+                  type="button"
+                  onClick={scrollToSummary}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-lime px-3.5 py-2 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-bold text-ink hover:bg-lime-dark transition-colors cursor-pointer"
+                >
                   <Check className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                  Ready to send →
-                </span>
+                  <span>Ready to send →</span>
+                </button>
               )}
             </div>
           </div>
@@ -612,8 +555,9 @@ export function PlanBuilder() {
 
         {/* Right: Live Summary Card */}
         <aside
+          ref={summaryRef}
           aria-label="Live website plan summary"
-          className="lg:col-span-4 lg:sticky lg:top-24"
+          className="lg:col-span-4 lg:sticky lg:top-24 scroll-mt-16"
         >
           <div className="rounded-2xl sm:rounded-[2rem] border border-ink-line bg-ink p-4 sm:p-6 text-cream shadow-xl">
             <div className="flex items-start justify-between gap-3">

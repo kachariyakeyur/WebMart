@@ -13,7 +13,6 @@ const navItems = [
   { href: "/", label: "Home" },
   { href: "/services/", label: "Services" },
   { href: "/plan/", label: "Plan" },
-  { href: "/work/", label: "Work" },
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
 ];
@@ -200,23 +199,23 @@ export function Navbar() {
               role="dialog"
               aria-modal="true"
               aria-label="Mobile navigation"
-              className="absolute right-0 top-0 bottom-0 flex w-full max-w-xs flex-col bg-ink p-6 text-cream shadow-2xl"
+              className="absolute right-0 top-0 bottom-0 flex w-full max-w-[260px] flex-col bg-ink p-4 text-cream shadow-2xl"
             >
               <div className="flex items-center justify-between">
-                <BrandLogo theme="dark" />
+                <BrandLogo theme="dark" className="origin-left scale-[0.86]" />
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   aria-label="Close menu"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:bg-cream hover:text-ink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:bg-cream hover:text-ink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
                 >
-                  <X className="h-5 w-5" aria-hidden="true" />
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
 
               <nav
                 aria-label="Mobile navigation links"
-                className="mt-8 flex flex-col gap-2"
+                className="mt-5 flex flex-col gap-1"
               >
                 {navItems.map((item, idx) => {
                   const active = isActivePath(pathname, item.href);
@@ -230,35 +229,35 @@ export function Navbar() {
                       <Link
                         href={item.href}
                         className={cn(
-                          "flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-lg font-semibold transition-colors",
+                          "flex items-center justify-between rounded-xl px-3.5 py-2.5 font-display text-sm font-semibold transition-colors",
                           active
                             ? "bg-lime text-ink"
                             : "text-cream/90 hover:bg-ink-soft hover:text-lime"
                         )}
                       >
                         <span>{item.label}</span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       </Link>
                     </motion.div>
                   );
                 })}
               </nav>
 
-              <div className="mt-auto space-y-3 pt-8 border-t border-ink-line">
+              <div className="mt-auto space-y-2 pt-4 border-t border-ink-line">
                 <Link
                   href="/plan/"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-electric px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-electric-dark"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-electric px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-electric-dark"
                 >
                   <span>Get a Quote</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-cream/20 px-5 py-3 text-sm font-semibold text-lime transition-colors hover:bg-lime hover:text-ink"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full border border-cream/20 px-4 py-2.5 text-xs font-semibold text-lime transition-colors hover:bg-lime hover:text-ink"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Chat on WhatsApp</span>
                 </a>
               </div>

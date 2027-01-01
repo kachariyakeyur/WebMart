@@ -15,7 +15,7 @@ export default function PlanPage() {
       <section className="bg-ink text-cream bg-grid-dark py-8 sm:py-18 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/5 px-2.5 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-lime">
-            5-Step Planner • Nothing Stored
+            4-Step Planner • Nothing Stored
           </span>
           <h1 className="mt-3 sm:mt-5 max-w-3xl font-display text-[1.85rem] sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] sm:leading-[1.06]">
             Plan your website{" "}

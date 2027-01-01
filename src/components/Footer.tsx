@@ -23,7 +23,6 @@ const footerNav = [
   { href: "/", label: "Home" },
   { href: "/services/", label: "Services" },
   { href: "/plan/", label: "Plan Your Website" },
-  { href: "/work/", label: "Concept Work" },
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
 ];

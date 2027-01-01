@@ -204,7 +204,7 @@ export default function ContactPage() {
                   href="/plan/"
                   className="mt-3.5 sm:mt-5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-electric hover:underline"
                 >
-                  <span>Use the 5-step Website Planner</span>
+                  <span>Use the 4-step Website Planner</span>
                   <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 </Link>
               </div>
