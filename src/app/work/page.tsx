@@ -6,7 +6,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Concept Work — Sample Interface Designs",
   description:
-    "Browse original website and admin dashboard concept designs from WebMart across shops, restaurants, clinics, coaching, real estate, and more.",
+    "Browse original website and admin dashboard concept designs from WebMartis across shops, restaurants, clinics, coaching, real estate, and more.",
   path: "/work/",
 });
 

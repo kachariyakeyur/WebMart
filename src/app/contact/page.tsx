@@ -22,9 +22,9 @@ import { ContactComposer } from "@/components/contact/ContactComposer";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Contact WebMart — WhatsApp, Email & Phone",
+  title: "Contact WebMartis — WhatsApp, Email & Phone",
   description:
-    "Reach WebMart directly via WhatsApp, email (mailto, Open in Gmail, or Copy), or phone. Based in Surat — get a free quote for your website.",
+    "Reach WebMartis directly via WhatsApp, email (mailto, Open in Gmail, or Copy), or phone. Based in Surat — get a free quote for your website.",
   path: "/contact/",
 });
 

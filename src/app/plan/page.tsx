@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Plan Your Website — Interactive Quote Builder",
   description:
-    "Select your business type, website type, build level, and features. Send a pre-filled summary to WebMart on WhatsApp or Email. Nothing is stored.",
+    "Select your business type, website type, build level, and features. Send a pre-filled summary to WebMartis on WhatsApp or Email. Nothing is stored.",
   path: "/plan/",
 });
 

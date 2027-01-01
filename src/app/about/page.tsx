@@ -16,9 +16,9 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "About WebMart",
+  title: "About WebMartis",
   description:
-    "Learn how WebMart builds straightforward, mobile-first websites and web apps for businesses in Surat and online everywhere.",
+    "Learn how WebMartis builds straightforward, mobile-first websites and web apps for businesses in Surat and online everywhere.",
   path: "/about/",
 });
 

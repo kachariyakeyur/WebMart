@@ -8,13 +8,12 @@ import { FinalCta } from "@/components/home/FinalCta";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ProcessSteps } from "@/components/home/ProcessSteps";
 import { TypesAndFeatures } from "@/components/home/TypesAndFeatures";
-import { WorkPreview } from "@/components/home/WorkPreview";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Any website, for any business",
   description:
-    "WebMart builds custom frontend websites, backend integrations, databases, admin panels, and web apps for any business. Based in Surat — get a free quote.",
+    "WebMartis builds custom frontend websites, backend integrations, databases, admin panels, and web apps for any business. Based in Surat — get a free quote.",
   path: "/",
 });
 
@@ -28,7 +27,6 @@ export default function HomePage() {
       <TypesAndFeatures />
       <AdminDemoPreview />
       <ProcessSteps />
-      <WorkPreview />
       <FaqSection />
       <FinalCta />
     </>

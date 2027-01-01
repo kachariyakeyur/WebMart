@@ -8,7 +8,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Services — Build Levels, Website Types & Features",
   description:
-    "Explore all 4 build levels, 16 website types, and 12 extra features from WebMart. Filter by category and get a free custom quote.",
+    "Explore all 4 build levels, 16 website types, and 12 extra features from WebMartis. Filter by category and get a free custom quote.",
   path: "/services/",
 });
 

@@ -8,7 +8,10 @@ import { cn } from "@/lib/cn";
 import { SectionHeader } from "@/components/SectionHeader";
 
 export function FaqSection() {
-  const [openId, setOpenId] = useState<string | null>(faqItems[0]?.id ?? null);
+  const displayedFaqs = faqItems.slice(0, 4);
+  const [openId, setOpenId] = useState<string | null>(
+    displayedFaqs[0]?.id ?? null
+  );
 
   return (
     <section id="faq" className="bg-cream py-10 sm:py-24 lg:py-28">
@@ -22,7 +25,7 @@ export function FaqSection() {
         />
 
         <div className="mt-6 sm:mt-12 space-y-2 sm:space-y-3">
-          {faqItems.map((item) => {
+          {displayedFaqs.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
             const buttonId = `faq-button-${item.id}`;

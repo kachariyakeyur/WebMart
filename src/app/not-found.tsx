@@ -11,7 +11,7 @@ export default function NotFound() {
         404 — wrong turn.
       </h1>
       <p className="mt-4 max-w-md text-base text-muted">
-        That page doesn&apos;t exist on WebMart. Head back home or start planning
+        That page doesn&apos;t exist on WebMartis. Head back home or start planning
         your website right away.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">

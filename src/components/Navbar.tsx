@@ -113,8 +113,14 @@ export function Navbar() {
         <div className="mx-auto flex h-14 sm:h-18 max-w-7xl items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
+            onClick={(e) => {
+              if (isActivePath(pathname, "/")) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
             className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
-            aria-label="WebMart home"
+            aria-label="WebMartis home"
           >
             <BrandLogo className="origin-left scale-[0.88] sm:scale-100" />
           </Link>

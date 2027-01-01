@@ -1,11 +1,11 @@
 /**
- * WebMart — Central Business Configuration
+ * WebMartis — Central Business Configuration
  * Edit this file to update your business name, phone, WhatsApp, email, city,
  * site URL (for SEO sitemap/Open Graph), and social links across the entire site.
  */
 
 export interface SocialLink {
-  id: "instagram" | "x" | "linkedin" | "github";
+  id: "instagram";
   label: string;
   handle: string;
   url: string;
@@ -35,45 +35,27 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  businessName: "WebMart",
+  businessName: "WebMartis",
   tagline: "Any website, for any business, built to your requirements",
   shortDescription:
-    "WebMart builds custom websites and web apps — from simple business pages to databases, admin panels, and full applications — tailored to your business.",
-  phoneDisplay: "+91 99999 99999",
-  phoneDigits: "+919999999999",
-  whatsappNumber: "919999999999",
-  email: "connect@webmart.com",
+    "WebMartis builds custom websites and web apps — from simple business pages to databases, admin panels, and full applications — tailored to your business.",
+  phoneDisplay: "+91 87330 76593",
+  phoneDigits: "+918733076593",
+  whatsappNumber: "918733076593",
+  email: "web.martis1525@gmail.com",
   city: "Surat",
   country: "India",
   serviceArea: "Based in Surat, working with businesses everywhere online.",
-  siteUrl: "https://webmart.com",
+  siteUrl: "https://webmartis.com",
   defaultMessage:
-    "Hi WebMart, I would like to discuss a website for my business and get a free quote.",
-  socialHandle: "webmart",
+    "Hi WebMartis, I would like to discuss a website for my business and get a free quote.",
+  socialHandle: "@web.martis",
   socialLinks: [
     {
       id: "instagram",
       label: "Instagram",
-      handle: "@webmart",
-      url: "https://instagram.com/webmart",
-    },
-    {
-      id: "x",
-      label: "X (Twitter)",
-      handle: "@webmart",
-      url: "https://x.com/webmart",
-    },
-    {
-      id: "linkedin",
-      label: "LinkedIn",
-      handle: "webmart",
-      url: "https://linkedin.com/company/webmart",
-    },
-    {
-      id: "github",
-      label: "GitHub",
-      handle: "webmart",
-      url: "https://github.com/webmart",
+      handle: "@web.martis",
+      url: "https://instagram.com/web.martis",
     },
   ],
 };
