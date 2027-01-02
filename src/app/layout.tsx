@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { DM_Sans, Instrument_Serif, Sora } from "next/font/google";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Footer } from "@/components/Footer";
@@ -88,6 +89,7 @@ export default function RootLayout({
           <Footer />
           <FloatingWhatsApp />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
